@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-APP_URL="https://github.com/Giammarco-Ferranti/deja"
+APP_URL="https://github.com/geo-fer/deja"
 APP_DESC="Predictive inline shell autosuggestions for zsh. Go daemon, no TUI, no sync"
 
 app_info() {
