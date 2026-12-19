@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+APP_URL="https://github.com/Xoshbin/asyar"
+APP_DESC="The power of Raycast. The speed of Alfred. Privacy by design"
+
+app_info() {
+    utils:info
+}
+
+app_install() {
+    local version="${1:-$(app_version)}"
+    local package="${APP_NAME}_${version#v}_amd64.AppImage"
+
+    utils:get_file \
+        "$APP_URL/releases/download/$version/$package" \
+        "$SDD_TEMP_DIR/$package"
+
+    utils:get_file \
+        "$APP_URL/releases/download/$version/asyar-summon_amd64" \
+        "$SDD_TEMP_DIR/asyar-summon_amd64"
+
+
+    cd "$SDD_TEMP_DIR" || exit 1
+
+    app_remove
+
+    install -vD -m755 "$package" "$SDD_BIN_DIR/$APP_NAME" >&2
+    install -vD -m755 "$APP_NAME-summon_amd64" "$SDD_BIN_DIR/$APP_NAME-summon" >&2
+}
+
+app_remove() {
+    rm -vf "$SDD_BIN_DIR/$APP_NAME" >&2
+    rm -vf "$SDD_BIN_DIR/$APP_NAME-summon" >&2
+}
+
+app_version() {
+    utils:github_latest_release "${APP_URL#https://github.com/}"
+}
+
+SCRIPT_DIR="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")")"
+
+# shellcheck source=./_utils.sh
+source "$SCRIPT_DIR/_utils.sh"
+
+utils:parser "$@"
