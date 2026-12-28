@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-APP_URL="https://github.com/swsnr/mdcat"
+APP_URL="https://github.com/BIRSAx2/mdcat"
 APP_DESC="cat for markdown"
 
 app_info() {
@@ -26,6 +26,8 @@ app_install() {
     app_remove
 
     install -vD -m755 "$SDD_TEMP_DIR/$package/$APP_NAME" "$SDD_BIN_DIR/$APP_NAME" >&2
+    ln -sv "$APP_NAME" "$SDD_BIN_DIR"/mdless >&2
+    ln -sv "$APP_NAME" "$SDD_BIN_DIR"/mdpick >&2
 
     # Install man page
     if [ -f "$SDD_TEMP_DIR/$package/$APP_NAME.1" ]; then
@@ -48,6 +50,8 @@ app_install() {
 
 app_remove() {
     rm -vf "$SDD_BIN_DIR/$APP_NAME" >&2
+    rm -vf "$SDD_BIN_DIR/mdless" >&2
+    rm -vf "$SDD_BIN_DIR/mdpick" >&2
     rm -vf "$SDD_MAN_DIR/man1/$APP_NAME.1" >&2
     rm -vf "$SDD_BASH_COMPLETION_DIR/$APP_NAME" >&2
     rm -vf "$SDD_ZSH_COMPLETION_DIR/_$APP_NAME" >&2
