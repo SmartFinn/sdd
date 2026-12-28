@@ -92,7 +92,6 @@ _get_appfilepath() {
         done
     done
 
-    printf 'Cannot find appfile for "%s".\n' "$app_name" >&2
     return 1
 }
 
@@ -350,6 +349,7 @@ sdd_list() {
             printf 'Fetching latest versions of installed applications...\n' >&2
 
             sdd_list --installed | while read -r name_version; do
+				_validate_apps "$name_version"
                 _update_available "$name_version" &
                 # write PID to file descriptor
                 printf '%s\n' $! >&3
