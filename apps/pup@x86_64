@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-APP_URL="https://github.com/ericchiang/pup"
+APP_URL="https://github.com/gromgit/pup"
 APP_DESC="Parsing HTML at the command line"
 
 app_info() {
@@ -11,7 +11,7 @@ app_info() {
 
 app_install() {
     local version="${1:-$(app_version)}"
-    local package="${APP_NAME}_${version}_linux_amd64.zip"
+    local package="${APP_NAME}_Linux_${APP_ARCH}.tar.gz"
 
     utils:get_file \
         "$APP_URL/releases/download/$version/$package" \
