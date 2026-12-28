@@ -20,7 +20,6 @@ app_install() {
     utils:extract "$SDD_TEMP_DIR/$package".tar.gz
 
     cd "$SDD_TEMP_DIR/$package" || exit 1
-    ls -lR
 
     app_remove
 
