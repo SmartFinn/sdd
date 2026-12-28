@@ -328,7 +328,7 @@ sdd_list() {
         --installed|-i|"")
             if [ -f "$SDD_DATA_DIR"/installed ]; then
                 # List apps installed most recently by filtering unique app names first
-                tac "$SDD_DATA_DIR"/installed | sort -t= -k1,1 -u
+                tac "$SDD_DATA_DIR"/installed | sort -t = -k 1,1 -u
             fi
             ;;
         --available|-a)
