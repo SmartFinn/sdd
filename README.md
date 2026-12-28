@@ -44,7 +44,7 @@ bash bin/sdd install sdd
 or install `sdd` without git using the following command:
 
 ```sh
-wget -qO- https://raw.githubusercontent.com/SmartFinn/sdd/master/bootstrap.sh | sh
+curl -sSL https://raw.githubusercontent.com/SmartFinn/sdd/master/bootstrap.sh | sh
 ```
 
 Please verify that the `$SDD_BIN_DIR` (`$HOME/.local/bin` by default) is present in your `PATH`. You might want to append this to your shell configuration file:
