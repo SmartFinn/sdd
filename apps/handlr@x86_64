@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-APP_URL="https://github.com/chmln/handlr"
-APP_DESC="A better xdg-utils"
+APP_URL="https://github.com/Anomalocaridid/handlr-regex"
+APP_DESC="A better xdg-utils (with support for regex)"
 
 app_info() {
     utils:info
@@ -15,7 +15,7 @@ app_install() {
     utils:get_file \
         "$APP_URL/releases/download/$version/$APP_NAME" \
         "$SDD_TEMP_DIR/$APP_NAME"
-    
+
     app_remove
 
     install -vD -m755 "$SDD_TEMP_DIR/$APP_NAME" "$SDD_BIN_DIR/$APP_NAME" >&2
