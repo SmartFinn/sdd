@@ -92,6 +92,7 @@ _get_appfilepath() {
         done
     done
 
+    printf 'Cannot find appfile for "%s".\n' "$app_name" >&2
     return 1
 }
 
