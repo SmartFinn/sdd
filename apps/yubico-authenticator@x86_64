@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+APP_URL="https://github.com/Yubico/yubioath-flutter/"
+APP_DESC="Yubico Authenticator for Desktop"
+APP_RDNS_NAME="com.yubico.yubioath"
+
+app_info() {
+    utils:info
+}
+
+app_install() {
+    local version="${1:-$(app_version)}"
+    local package="${APP_NAME}-${version#v}-linux-x64"
+
+    utils:get_file \
+        "$APP_URL/releases/download/$version/$package".tar.gz \
+        "$SDD_TEMP_DIR/$package".tar.gz
+    utils:extract "$SDD_TEMP_DIR/$package".tar.gz
+
+    cd "$SDD_TEMP_DIR/$package" || exit 1
+    ls -lR
+
+    app_remove
+
+    # create launcher
+    mkdir -vp "${XDG_HOME_DATA:-$HOME/.local/share}/applications" >&2
+    desktop-file-install --dir="${XDG_HOME_DATA:-$HOME/.local/share}"/applications \
+        --set-icon="$APP_RDNS_NAME" --set-key=Exec \
+        --set-value="${XDG_STATE_HOME:-$HOME/.local/lib}/$APP_NAME/authenticator" \
+        "linux_support/$APP_RDNS_NAME.desktop"
+
+    mkdir -vp "${XDG_STATE_HOME:-$HOME/.local/lib}/$APP_NAME" >&2
+    cp -r --preserve=mode -- data lib "${XDG_STATE_HOME:-$HOME/.local/lib}/$APP_NAME"
+    install -vD -m755 authenticator \
+        "${XDG_STATE_HOME:-$HOME/.local/lib}/$APP_NAME"/authenticator >&2
+    install -vD -m755 helper/authenticator-helper \
+        "${XDG_STATE_HOME:-$HOME/.local/lib}/$APP_NAME"/helper/authenticator-helper >&2
+
+    # install icons
+    install -vD -m644 "linux_support/$APP_RDNS_NAME.png" \
+        "${XDG_HOME_DATA:-$HOME/.local/share}/icons/hicolor/128x128/apps/$APP_RDNS_NAME.png" >&2
+}
+
+app_remove() {
+    rm -vrf "${XDG_STATE_HOME:-$HOME/.local/lib}/$APP_NAME" >&2
+    rm -vf "${XDG_HOME_DATA:-$HOME/.local/share}/applications/$APP_RDNS_NAME.desktop" >&2
+    rm -vf "${XDG_HOME_DATA:-$HOME/.local/share}/icons/hicolor/128x128/apps/$APP_RDNS_NAME.png" >&2
+}
+
+app_version() {
+    utils:github_latest_release "${APP_URL#https://github.com/}"
+}
+
+SCRIPT_DIR="$(readlink -f "$(dirname "${BASH_SOURCE[0]}")")"
+
+# shellcheck source=./_utils.sh
+source "$SCRIPT_DIR/_utils.sh"
+
+utils:parser "$@"
